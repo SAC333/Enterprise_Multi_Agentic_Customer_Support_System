@@ -19,6 +19,15 @@ class Settings(BaseSettings):
 
     openai_api_key: str = ""
 
+    embedding_model: str = Field(
+        default="BAAI/bge-large-en-v1.5",
+        validation_alias=AliasChoices("EMBEDDING_MODEL", "LOCAL_EMBEDDING_MODEL"),
+    )
+    embedding_dimensions: int = Field(
+        default=1024,
+        validation_alias=AliasChoices("EMBEDDING_DIMENSIONS", "EMBEDDING_DIM"),
+    )
+
     groq_api_key: str = Field(
         default="",
         validation_alias=AliasChoices("GROQ_API_KEY", "GROK_API_KEY"),

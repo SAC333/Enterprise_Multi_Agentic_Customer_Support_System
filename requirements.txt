@@ -9,6 +9,7 @@ pinecone>=5,<9
 nemoguardrails>=0.12,<1
 pandas>=2.2.3,<3
 httpx>=0.27,<1
+fastembed>=0.5,<1
 psycopg[binary,pool]>=3.2,<4
 langgraph-checkpoint-postgres>=2,<4
 glassflow-rius>=1,<2
