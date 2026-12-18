@@ -1,0 +1,6 @@
+# "self check input" is enabled in config.yml and implemented by NeMo's built-in
+# self_check library. Override only the refusal copy so guardrails.validate() can
+# recognize blocked input consistently.
+
+define bot refuse to respond
+  "I cannot help with that request."
