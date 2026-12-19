@@ -34,7 +34,8 @@ def respond(
 
 def embed(text: str) -> list[float]:
     """Local ONNX embeddings via fastembed (no API key, runs on your machine)."""
-    vector = list(next(_embedding_model().embed([text])))
+    # Pinecone's client requires plain Python float, not numpy float32.
+    vector = [float(v) for v in next(_embedding_model().embed([text]))]
     if len(vector) != settings.embedding_dimensions:
         raise RuntimeError(
             f"Embedding dimension {len(vector)} != "
